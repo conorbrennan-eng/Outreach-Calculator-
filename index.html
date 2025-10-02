@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Outreach Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Event Outreach Calculator</h1>
+            <p class="header-subtitle">Calculate the outreach needed to achieve your event signup targets</p>
+        </header>
+
+        <div class="input-section card">
+            <div class="card__body">
+                <h2>Campaign Settings</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="eventType" class="form-label">Event Type</label>
+                        <select id="eventType" class="form-control" required>
+                            <option value="">Select event type...</option>
+                            <option value="Large Event US">Large Event US</option>
+                            <option value="Small Event US">Small Event US</option>
+                            <option value="ROW Large Event">ROW Large Event</option>
+                            <option value="Rest of World Small Event">Rest of World Small Event</option>
+                            <option value="Virtual/Podcast">Virtual/Podcast</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventTiming" class="form-label">Event Timing (Weeks)</label>
+                        <select id="eventTiming" class="form-control" required>
+                            <option value="">Select weeks...</option>
+                            <option value="1">1 week</option>
+                            <option value="2">2 weeks</option>
+                            <option value="3">3 weeks</option>
+                            <option value="4">4 weeks</option>
+                            <option value="5">5 weeks</option>
+                            <option value="6">6 weeks</option>
+                            <option value="7">7 weeks</option>
+                            <option value="8">8 weeks</option>
+                            <option value="9">9 weeks</option>
+                            <option value="10">10 weeks</option>
+                            <option value="11">11 weeks</option>
+                            <option value="12">12 weeks</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="targetSignups" class="form-label">Target Sign-ups</label>
+                        <input type="number" id="targetSignups" class="form-control" placeholder="Enter target number" min="1" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="results" class="results-section hidden">
+            <div class="summary-section">
+                <div class="card">
+                    <div class="card__body">
+                        <h2>Summary Metrics</h2>
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-value" id="totalConnectionRequests">0</div>
+                                <div class="metric-label">Total Connection Requests Needed</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="totalDials">0</div>
+                                <div class="metric-label">Total Dials Needed</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="linkedinProfiles">0</div>
+                                <div class="metric-label">LinkedIn Profiles Required</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="dialingHours">0.0</div>
+                                <div class="metric-label">Dialing Hours Required</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-value" id="totalLeads">0</div>
+                                <div class="metric-label">Total Leads Needed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="strategy-section">
+                <div class="card">
+                    <div class="card__body">
+                        <h2>Strategy Combinations</h2>
+                        <p class="strategy-subtitle">Different approaches to achieve your target using various mixes of connection requests and dialing</p>
+                        <div class="table-container">
+                            <table class="strategy-table">
+                                <thead>
+                                    <tr>
+                                        <th>Strategy</th>
+                                        <th>Connection Requests</th>
+                                        <th>LinkedIn Profiles</th>
+                                        <th>Dials Needed</th>
+                                        <th>Dialing Hours</th>
+                                        <th>Total Leads</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="strategyTableBody">
+                                    <!-- Strategy rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="conversionInfo" class="conversion-info-section hidden">
+            <div class="card">
+                <div class="card__body">
+                    <h3>Conversion Rates for Selected Event Type</h3>
+                    <div class="conversion-grid">
+                        <div class="conversion-item">
+                            <span class="conversion-label">Connection Requests per Signup:</span>
+                            <span class="conversion-value" id="connectionRate">-</span>
+                        </div>
+                        <div class="conversion-item">
+                            <span class="conversion-label">Dials per Signup:</span>
+                            <span class="conversion-value" id="dialRate">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
